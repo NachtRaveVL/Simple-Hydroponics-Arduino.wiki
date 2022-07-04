@@ -4,7 +4,7 @@ Crop data is the essential building block of any Hydroponics system. It contains
 
 ### Supported Crops
 
-As of this writing, the following crops have their data programmed into Hydruino (specified by the `CropType` enumeration):
+As of this writing, the following crops have their data pre-programmed into Hydruino (specified by the `CropType` enumeration):
 
 - Aloe Vera
 - Anise
