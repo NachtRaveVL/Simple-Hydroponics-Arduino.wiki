@@ -24,6 +24,6 @@ Feedings occur via crops signaling for such, either on a feeding on/off timer or
 
 ### Limitations
 
-The limit to how much Hydruino can keep track of and manage depends entirely on how much free RAM is available of the MCU used. Hydruino is programmed with extreme RAM limitations in mind, targeted to a minimum Mega2560-like spec (256kB FLASH, 8kB RAM), and does its best to instead prefer longer and more costly operations to instead save on memory usage. That's okay though, as the device most the time will sit in a loop waiting for things to happen.
+The limit to how much Hydruino can keep track of and manage depends entirely on how much free RAM is available on the MCU used. Hydruino is programmed with extreme RAM limitations in mind, targeted to a minimum Mega2560-like spec (256kB FLASH, 8kB RAM), and does its best to instead prefer longer and more costly operations to instead save on memory usage. That's okay though, as the device most the time will sit in a loop waiting for things to happen.
 
 While Hydruino is not meant to be a replacement for more costly control and automation systems that do similar, if not better, it is meant for the common person to reduce their overall consumption via relatively cheap and readily available consumer-grade components and some free time on their hands.
