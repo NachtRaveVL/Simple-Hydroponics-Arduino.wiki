@@ -1,4 +1,4 @@
-# Simple Hydroponics Arduino
+# Hydruino (Simple-Hydroponics-Arduino)
 
 ## Main Pages
 
