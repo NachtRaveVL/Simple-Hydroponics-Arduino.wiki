@@ -7,13 +7,13 @@ Sensors come in a variety of main flavors: binary sensors (useful for level indi
 ### Supported Sensors
 
 As of this writing, the following sensor types are programmed into Hydruino (specified by the `SensorType` enumeration):
-- Air temperature/humidity (analog/digital DHT*)
-- Air CO2 (analog)
-- Water pH (analog)
-- Water TDS/EC (analog)
-- Water temperature (analog/digital DS18*)
-- Soil moisture (analog/digital TMP*)
-- Water pump flow (analog/PWM)
-- Water level indicator (binary)
-- Water height meter (analog - includes ultrasonic distance sensors)
-- Power usage meter (analog)
+- **Air temperature/humidity** (analog/digital DHT*)
+- **Air CO2** (analog)
+- **Water pH** (analog)
+- **Water TDS/EC** (analog)
+- **Water temperature** (analog/digital DS18*)
+- **Soil moisture** (analog/digital TMP*)
+- **Water pump flow** (analog/PWM)
+- **Water level indicator** (binary)
+- **Water height meter** (analog - includes ultrasonic distance sensors)
+- **Power usage meter** (analog)
