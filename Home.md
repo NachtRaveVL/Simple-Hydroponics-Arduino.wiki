@@ -2,6 +2,7 @@
 
 ## Main Pages
 
+* [Controller Overview](Controller-Overview)
 * [Actuators](Actuators)
 * [Sensors](Sensors)
 * [Crops](Crops)
