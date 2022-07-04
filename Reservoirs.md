@@ -15,9 +15,9 @@ As of this writing, the following reservoir types are programmed into Hydruino (
 - pH down solution: solution that decreases alkalinity (pro-tip: more often to be used than pH-Up)
 - & custom additives: custom additive solutions that can be mixed into feed water (and have a custom feeding schedule created)
 
-### Custom Additives & Customization
+### Additives & Customization
 
-While using premix nutrients is already programmed into the system, custom additives can also be set up and used additionally. As of this writing, 16 additional custom additives can be specified by the system, which then get loaded and used when the Scheduler is calculating nutrient feeding settings for a given feed reservoir's feed Balancer during feeding. Note that custom additive data is very memory intensive, however, and uses up memory very quickly - going ham can stress smaller MCUs.
+While using premix nutrients is already programmed into the system, custom additives can also be set up and used additionally, so long as a dosing pump linkage exists. As of this writing, 16 additional custom additives can be specified by the system, which then get loaded and used when the Scheduler is calculating nutrient feeding settings for a given feed reservoir's feed Balancer during feeding. Note that custom additive data is very memory intensive, however, and uses up memory very quickly - going ham can stress smaller MCUs.
 
 As of this writing, the kinds of additive data that is available/can be customized in Hydruino include:
 - Name of additive
