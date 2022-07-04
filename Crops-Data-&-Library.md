@@ -83,6 +83,7 @@ As of this writing, the following crops have their data programmed into Hydruino
 - Watercress
 - Watermelon
 - Zucchini
+- & up to 8 custom crops
 
 Please consult growing guides for any kind of crop you are growing. It is vital that you familiarize yourself with any specific growing requirements - especially the kind of space required, kind of supports needed (if any), ability to grow alongside other crops, and common maintenance needed to prevent infection and disease (pro-tip: recycling systems should use filters & UV cleaners, else use a drain-to-waste (DTW) setup).
 
