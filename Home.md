@@ -12,7 +12,7 @@
 * [Triggers](Triggers)
 * [Balancers & Scheduling](Balancers-&-Scheduling) (also contains info on defining custom feeding regiments)
 * [Measurements & Publishing](Measurements-&-Publishing)
-* [Crops Data & Library](Crops-Data-&-Library) (also contains info on defining custom crops)
+* [Crops Data & Library](Crops-Data-&-Library) (also contains info on defining custom crops data)
 * [Calibrations Data & Store](Calibrations-Data-&-Store)
 
 ## Additional Pages
