@@ -5,8 +5,8 @@ Objects and data are specific inside of Simple Hydroponics, as they accomplish t
 ### Objects
 
 Objects, such as actuators and sensors, form the basis of the Hydroponics system definition. It gives all main objects the ability to be:
-- Identified by a custom HydroponicsIdentity object that uniquely identifies it.
-- Wrapped in a shared_ptr reference for longer-than-current-scope usage to prevent premature deletion.
+- Identified by a custom identity object that uniquely identifies it.
+- Wrapped in a `shared_ptr` reference for longer-than-current-scope usage to prevent premature deletion.
 - Attached to other objects, thus forming object chains that define connections, relationships, etc.
 - Custom RTTI so that non-RTTI architectures (such as AVR) can perform basic reflection.
 - Ability to be updated, resolve dynamic links, alerted to reduce memory consumption, and serialized in and out of storage.
@@ -14,7 +14,7 @@ Objects, such as actuators and sensors, form the basis of the Hydroponics system
 ### Data
 
 Data, such as system and scheduler data, can be more thought of as the customization options of the system. It gives the system the ability to:
-- Identify data chunks by a custom 4-char string (e.g. HSYS - which in binary serialization mode is exposed in hex dumps/editors and used as an initial check byte), or custom 4-byte HydroponicsIdentity-like storage mechanism (for object storage, including class type used).
+- Identify data chunks by a custom 4-char string (e.g. `HSYS` - which in binary serialization mode is exposed in hex dumps/editors and used as an initial check byte), or custom 4-byte Identity-like storage mechanism (for object storage, including class type used, explained below).
 - Provide a basic structure that can be easily chunked and serialized in/out of the system through both JSON (via ArduinoJSON) and binary 1:1 streaming (so long as endianness isn't a concern).
 - Limit what needs saved so that only the data that is needing to be saved/loaded is saved/loaded (reducing memory fragmentation).
 - Tends to pack variant-exclusive data together with the use of union, to reduce memory consumption, be more versatile, as well provide the bare necessity for proper data storage (as opposed to Objects that prefer unpacked data to limit conversions back/forth during operation).
@@ -33,10 +33,10 @@ The reason that Identity is split into 4-byte values is to allow the system to n
 
 Note that class type, in the preceding example, is kinda wonky in that the key-string name isn't directly based on it. This means it is a one-way hash - given a key-string the system can locate an object, but without the class type it cannot recreate it properly. This is intentional, as the idea with key-strings is to allow human-readable naming of objects while in more-readable of storage formats (such as JSON), which get resolved to actual objects after being fully loaded via simple hashing.
 
-Additionally, this mechanism also allows us to reverse grab the shared_ptr instance managing any given registered object in the system, if needed, without the burden of additional overhead for storing that in data. This is a well known limitation of shared_ptr objects that Simple Hydroponics effectively sidesteps, while enjoying the benefit of such.
+Additionally, this mechanism also allows us to reverse grab the shared_ptr instance managing any given registered object in the system, if needed, without the burden of additional overhead for storing that in data. This is a well known limitation of `shared_ptr` objects that Simple Hydroponics effectively side steps.
 
 ### DLinkObject
 
-To facilitate the use of dynamic/delayed linking during object loading, the system uses a special dynamic link object as a wrapper to the shared_ptr object. This class essentially just manages an Identity at first, but after load is completed gets notified to resolve its linkage, which establishes the proper shared_ptr reference and performs any subsequent operations used in object attachment.
+To facilitate the use of dynamic/delayed linking during object loading, the system uses a special dynamic link object as a wrapper to the `shared_ptr` object. This class essentially just manages an Identity at first, but after load is completed gets notified to resolve its linkage, which establishes the proper `shared_ptr` reference and performs any subsequent operations used in object attachment.
 
-These objects otherwise can be treated as pseudo-shared_ptr objects in their usage, but it recommended to instead always go through the Object's get<Whatnot> methods to ensure proper linkage attachment when necessary.
+These objects otherwise can be treated as pseudo-shared_ptr objects in their usage, but it recommended to instead always go through the Object's `get<Whatnot>` methods to ensure proper linkage attachment when necessary.
