@@ -2,7 +2,7 @@
 
 ## Main Pages
 
-* Actuators
+* [Actuators](Actuators)
 * Sensors
 * Crops
 * Rails
