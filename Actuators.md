@@ -7,10 +7,10 @@ Actuators come in three main flavors: relay-based on/off switch, relay-based on/
 ### Supported Actuators
 
 As of this writing, the following actuator types are programmed into Hydruino (specified by the `ActuatorType` enumeration):
-- Grow Lights: Used to bathe the plants in artificial sunlight given their unique zone properties.
-- Water Pump: Primary way of moving liquid around from one reservoir to another.
-- Peristaltic Dosing Pump: Used for balancing alkalinity and proper nutrient levels during feedings.
-- Water Heater: Used to warm feed water up to an acceptable temperature (for tropical zoned plants or colder climates).
-- Water Aerator: Used to aerate the feed water before and during feedings.
-- Water Sprayer/Sprinkler: Used in the mornings, before grow lights turn on, to dose the plant's leaves in water.
-- Fan Exhaust/Circulation: Used for managing the CO2 and air temperature of grow tents.
+- **Grow lights**: used to bathe the plants in artificial sunlight given their unique zone properties.
+- **Water pump**: primary way of moving liquid around from one reservoir to another.
+- **Peristaltic dosing pump**: Used for balancing alkalinity and proper nutrient levels during feedings.
+- **Water heater**: used to warm feed water up to an acceptable temperature (for tropical zoned plants or colder climates).
+- **Water aerator**: used to aerate the feed water before and during feedings.
+- **Water sprayer/sprinkler**: used in the mornings, before grow lights turn on, to dose the plant's leaves in water.
+- **Fan exhaust/circulation**: used for managing the CO2 and air temperature of grow tents.
