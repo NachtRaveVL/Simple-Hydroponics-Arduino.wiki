@@ -7,6 +7,7 @@
 * [Crops](Crops)
 * [Rails](Rails)
 * [Reservoirs](Reservoirs)
+* [Objects & Data](Objects-&-Data)
 * [Triggers](Triggers)
 * [Balancers & Scheduling](Balancers-&-Scheduling)
 * [Measurements & Publishing](Measurements-&-Publishing)
