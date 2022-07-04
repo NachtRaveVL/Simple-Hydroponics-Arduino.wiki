@@ -93,11 +93,10 @@ Note that some plants, especially those from the Mint class, are very invasive a
 While many crops are already programmed into the system, custom crop data can also be set up and used instead. As of this writing, 8 additional custom crops can be specified by the system, which then get loaded and used when a [Crop](Crop) object is set up to use it. Note that crop-data is very memory intensive, however, and uses up memory very quickly - going ham can stress smaller MCUs.
 
 As of this writing, the kinds of crop data that is available/can be customized in Hydruino include:
-
 - Name of crop
 - Weekly growing phases & total grow weeks (including lifecycle length if perennial)
 - Daily light hours per growth stage
-- pH and TDS/EC ranges (overall/base - for custom feed regiments, see [Balancers & Scheduling](Balancers-&-Scheduling))
+- pH and TDS/EC ranges (overall/base - for custom additives, see [Reservoirs](Reservoirs))
 - Temperature ranges for both feed water and crop itself
 - Nightly feed reduction multiplier (if needed)
 - Flags including invasiveness, largeness, if it's perennial (grows back), benefits from pruning, and allergy/house pet toxicity.
