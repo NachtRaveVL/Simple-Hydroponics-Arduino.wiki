@@ -13,7 +13,7 @@ As of this writing, the following reservoir types are programmed into Hydruino (
 - **Fresh water**: water that can be used to dilute measurements to decrease them, or fill a reservoir
 - **pH up solution**: solution that increases alkalinity
 - **pH down solution**: solution that decreases alkalinity (pro-tip: more often to be used than pH-Up)
-- **& custom additives**: custom additive solutions that can be mixed into feed water (and have a custom feeding schedule created)
+- & up to 16 custom additives
 
 ### Additives & Customization
 
