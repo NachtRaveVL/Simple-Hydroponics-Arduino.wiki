@@ -41,7 +41,7 @@ To facilitate the use of dynamic/delayed linking during object loading, the syst
 
 These objects otherwise can be treated as pseudo-shared-pointer objects in their usage, but it recommended to instead always go through the Object's `get<Whatnot>` methods to ensure proper linkage attachment when necessary.
 
-### System Data & Customization
+## System Data & Customization
 
 As of this writing, the kinds of system data that is available/can be customized in Hydruino include:
 - Operational modes (recycling vs DTW, Imperial vs Metric, etc.)
