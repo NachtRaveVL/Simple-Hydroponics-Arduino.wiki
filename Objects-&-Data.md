@@ -1,6 +1,6 @@
 ## Basics
 
-Objects and data are specific inside of Simple Hydroponics, as they accomplish two different but related things.
+Objects and data are specific inside of Hydruino, as they accomplish two different but related things.
 
 ### Objects
 
@@ -27,16 +27,25 @@ Both the Object and Data classes also come with their SubObject and SubData vari
 
 ## Identity
 
-The way identity works in Simple Hydroponics is split between Objects and Data. For Objects, each is associated with 4 values: an overall base type enumeration (what it is: actuator, sensor, etc.), object type enumeration (what kind it is: actuator type, sensor type, etc.), position index (to uniquely identify consecutive objects of the same kind), and a class type enumeration (to identify which class runs it). For Data, each is associated with 4-byte character string to identify the kind of data object it is (and, as mentioned, be able to tell what it is when looking at a binary hex dump).
+The way identity works in Hydruino is split between Objects and Data. For Objects, each is associated with 4 values: an overall base type enumeration (what it is: actuator, sensor, etc.), object type enumeration (what kind it is: actuator type, sensor type, etc.), position index (to uniquely identify consecutive objects of the same kind), and a class type enumeration (to identify which class runs it). For Data, each is associated with 4-byte character string to identify the kind of data object it is (and, as mentioned, be able to tell what it is when looking at a binary hex dump).
 
 The reason that Identity is split into 4-byte values is to allow the system to not just uniquely identify an object, but also regenerate an entire key-string that then gets assigned to an object to be able to reference it by name. For example, a nutrient premix reservoir may be assigned the key-string "NutrientPremixReservoir1", which would receive the overall ID of 3,2,0,0. This is because Reservoirs are ID type 3 (for Reservoir), NutrientPremix being object type 2 (ReservoirType, in this case), index position 0 (first position, zero-indexed), and then FluidReservoir being class type 0 (which supports the NutrientPremix type).
 
 Note that class type, in the preceding example, is kinda wonky in that the key-string name isn't directly based on it. This means it is a one-way hash - given a key-string the system can locate an object, but without the class type it cannot recreate it properly. This is intentional, as the idea with key-strings is to allow human-readable naming of objects while in more-readable of storage formats (such as JSON), which get resolved to actual objects after being fully loaded via simple hashing.
 
-Additionally, this mechanism also allows us to reverse grab the `shared_ptr` instance managing any given registered object in the system, if needed, without the burden of additional overhead for storing that in data. This is a well known limitation of `shared_ptr` objects that Simple Hydroponics effectively side steps.
+Additionally, this mechanism also allows us to reverse grab the `shared_ptr` instance managing any given registered object in the system, if needed, without the burden of additional overhead for storing that in data. This is a well known limitation of `shared_ptr` objects that Hydruino effectively side steps.
 
 ### DLinkObject
 
 To facilitate the use of dynamic/delayed linking during object loading, the system uses a special dynamic link object as a wrapper to the `shared_ptr` object. This class essentially just manages an Identity at first, but after load is completed gets notified to resolve its linkage, which establishes the proper `shared_ptr` reference and performs any subsequent operations used in object attachment.
 
 These objects otherwise can be treated as pseudo-shared-pointer objects in their usage, but it recommended to instead always go through the Object's `get<Whatnot>` methods to ensure proper linkage attachment when necessary.
+
+### System Data & Customization
+
+As of this writing, the kinds of system data that is available/can be customized in Hydruino include:
+- Operational modes (recycling vs DTW, Imperial vs Metric, etc.)
+- System name (defaults to Hydruino)
+- Time zone offset
+- Polling interval
+- TODO: other data
