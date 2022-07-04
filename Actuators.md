@@ -1,6 +1,6 @@
 ## Basics
 
-Actuators is the name given to hydroponics equipment that performs a function via power. Examples include pumps, heaters, fans, and others. Actuators primarily are concerned with engaging a device at some intensity, typically managed by the feeding scheduler or one of its balancers.
+Actuators is the name given to hydroponics equipment that can perform a function via power switch. Examples include pumps, heaters, fans, and others. Actuators primarily are concerned with engaging a device at some intensity, typically managed by the feeding Scheduler or one of its Balancers.
 
 Actuators come in three main flavors: relay-based on/off switch, relay-based on/off pump (both water pump and peristaltic dosing pumps), and PWM-based (pulse width modulation, aka variable intensity).
 
