@@ -10,7 +10,11 @@ Hydruino is distributed for free using the non-restrictive MIT license: do whate
 
 Hydruino manages a digital copy of what equipment you have available, and then figures out, based upon the system you have programmed into it, how best to utilize it. This includes turning on and off the grow lights, managing water pumps (including peristaltic dosing pumps), balancing pH/TDS before feedings, amongst a variety of other activities.
 
+### Usage
+
 Hydruino is expected to be ran either as a library that one programs against in their own Arduino sketch, or as one of the examples that offers various complete programs for common setups. The best option is of course to simply build the full system example through the Arduino IDE after installing it from the Libraries Manager - in either case, it will be required to at least view the top of the example sketch to ensure your MCU's pin connections match.
+
+### How it Works
 
 Hydruino primarily expects to interact with relays that can independently enable/disable the various equipment in use (much of it AC powered through a standard socket), but also expects to interact with a variety of sensors, both analog and digital, each with their own savable user calibration data. Whatever sensor data is available is utilized to make the best decisions on how to grow the plants being grown, which are linked to a feed reservoir that acts as both a main liquid mixing container and feed channel that feeds the various crops when its feed pumps are engaged. Power management can also be set up to limit total equipment activations allowed at once to maintain power to already active equipment.
 
@@ -18,4 +22,8 @@ Linkages between objects, specified by the end user during system configuration,
 
 Feedings occur via crops signaling for such, either on a feeding on/off timer or driven by a feeding trigger, such as one with a linkage to a soil moisture sensor. Additionally, feedings can be customized on a weekly dosing schedule, as well as set up to use a variety of various custom additives, so long as each has their own dosing pump. Custom crop data can be configured as needed, as well as suggested feeding charts be copied over, near verbatim, and Hydruino will figure out the rest - although we do recommend growing the same kind of crop (or ones with very similar nutrient requirements) with similar starting sow dates in any similar channel so that feedings aren't averaged out, potentially causing issues.
 
+### Limitations
+
 The limit to how much Hydruino can keep track of and manage depends entirely on how much free RAM is available of the MCU used. Hydruino is programmed with extreme RAM limitations in mind, targeted to a minimum Mega2560-like spec (256kB FLASH, 8kB RAM), and does its best to instead prefer longer and more costly operations to instead save on memory usage. That's okay though, as the device most the time will sit in a loop waiting for things to happen.
+
+While Hydruino is not meant to be a replacement for more costly control and automation systems that do similar, if not better, it is meant for the common person to reduce their overall consumption via relatively cheap and readily available consumer-grade components and some free time on their hands.
