@@ -88,7 +88,7 @@ Please consult growing guides for any kind of crop you are growing. It is vital 
 
 Note that some plants, especially those from the Mint class, are very invasive and will tend to creep-over to other crop planters, potentially starving them of resources. Additionally, some crops produce very pungent odors and can be hazardous to people with allergies and to common housepets. While Hydruino does track many of these additional aspects in the flags section of its data (and may occasionally alert the user to such - e.g. pruning reminders, hostility to pets, etc.), it is up to you, the end user, to know what you're doing.
 
-## Custom Crop Data
+## Crop Data & Customization
 
 While many crops are already programmed into the system, custom crop data can also be set up and used instead. As of this writing, 8 additional custom crops can be specified by the system, which then get loaded and used when a [Crop](Crop) object is set up to use it. Note that crop-data is very memory intensive, however, and uses up memory very quickly - going ham can stress smaller MCUs.
 
