@@ -100,7 +100,7 @@ As of this writing, the kinds of crop data that is available/can be customized i
 - pH and TDS/EC ranges (overall/base - for custom additives, see [Reservoirs](Reservoirs))
 - Temperature ranges for both feed water and crop itself
 - Nightly feed reduction multiplier (if needed)
-- Flags including invasiveness, largeness, if it's perennial (grows back), benefits from pruning, and allergy/house pet toxicity.
+- Flags including invasiveness, largeness, if it's perennial (grows back), benefits from pruning/spraying, and allergy/house pet toxicity.
 
 ## Crops Library
 
