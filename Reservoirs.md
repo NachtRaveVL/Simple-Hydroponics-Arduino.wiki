@@ -21,6 +21,6 @@ While using premix nutrients is already programmed into the system, custom addit
 
 As of this writing, the kinds of additive data that is available/can be customized in Hydruino include:
 - Name of additive
-- Weekly feed multipliers (up to 18 weeks - expected to be entered as percentages, but can be specified in mL/L or mL/gal too)
+- Weekly feed multipliers (up to 16 weeks - expected to be entered as percentages, but can be specified in mL/L or mL/gal too)
 
 Also note that, by default, Hydruino's Scheduler also gets up to 18 custom weeks of weekly feed multipliers for base nutrient premix, which is by default initialized to a default basic feeding chart (but still customizable). Additionally, the last grow week can be set as a Flush week where only fresh water feeds through any feed channels (nutrient feed multipliers for last week being zero'ed).
