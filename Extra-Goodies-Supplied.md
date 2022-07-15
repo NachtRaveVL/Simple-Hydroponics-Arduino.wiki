@@ -15,7 +15,7 @@ You will however need to verify that your BDLC uses the same pinout, otherwise y
 
 ![](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/Hydro%20Controller%20Box.jpg)
 
-This is a simple 3D printed enclosure that we built to store a variety of sensor electronics inside of - its own little project case if you will. It has enough space for up to 8 relays (2x4 stacked), power supply, arduino board, 4 peristaltic pumps, an upper deck for sensor hardware, front 40x4 LCD display, 2x2 button matrix, DHT sensor and beeper slots, and a variety of other little things. It can be oriented a variety of different ways to suit your needs, or modified to your heart's content.
+This is a simple 3D printed enclosure that we built to store a variety of sensor electronics inside of - its own little project case if you will. It has enough space for up to 8 relays (2x4 stacked), power supply, arduino board, 4 peristaltic pumps, an upper deck for sensor hardware, front 20x4 LCD display, 2x2 button matrix, DHT sensor and beeper slots, and a variety of other little things. It can be oriented a variety of different ways to suit your needs, or modified to your heart's content.
 
 The [FreeCAD source](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/Hydro%20Controller%20Box.FCStd) is provided as well as the [.STL files](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/tree/develop/extra).
 
