@@ -23,6 +23,6 @@ The [FreeCAD source](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/b
 
 ![](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/Hydro%20Nutrient%20Basket.jpg)
 
-Another simple 3D printed basket that we built to store a variety of nutrient solutions, such as 8 oz. pH Up/Down bottles, or the 1 liter liquid plant food container. It's internal room is 140mm x 60mm x 140mm. The mounting holes are 100mm apart and meant to be used with standard M4 bolts.
+Another simple 3D printed basket that we built to store a variety of nutrient solutions in, such as two 8 oz. pH Up/Down bottles, or a single 1 liter liquid plant food bottle. It's internal storage room is 140mm x 60mm x 140mm. The mounting holes are 100mm apart and meant to be used with standard M4 bolts.
 
 As with the controller box, the [FreeCAD source](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/Hydro%20Nutrient%20Basket.FCStd) is provided as well as the [.STL file](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/Hydro%20Nutrient%20Basket.stl).
