@@ -9,15 +9,15 @@ This simple breakout hooks up a bi-directional level-converter to an ESP8266 bas
 
 Provided are the [Gerber files](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/ArdWifiLvlCGerber.zip), which can be submitted to circuit fabrication websites such as PCBWay, etc. and have your own circuit board produced for you.
 
-You will however need to verify that your BDLC uses the same pinout, otherwise you can [fork and edit the circuit maker project](https://365.altium.com/files/E0B43FE2-649F-47BE-B946-F682D55922C9) itself.
+You will however need to verify that your BDLC uses the same pinout, otherwise you can [fork and edit the circuit maker project](https://365.altium.com/files/E0B43FE2-649F-47BE-B946-F682D55922C9).
 
 ## 3D Printable Hydro Controller Box
 
 ![](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/Hydro%20Controller%20Box.jpg)
 
-This is a simple 3D printed enclosure that we built to store a variety of sensor electronics inside of - its own little project case if you will. It has enough space for up to 8 relays (2x4 stacked), power supply, arduino board, 4 AC outlets, 4 peristaltic pumps, an upper deck for sensor hardware, front 20x4 LCD display, 2x2 button matrix, DHT sensor and beeper slots, and a variety of other little things. It can be oriented a variety of different ways to suit your needs, or modified to your heart's content.
+This is a simple 3D printed enclosure that we built to store a variety of sensor electronics inside of - its own little project case if you will. It has enough space for up to 8 relays (stacked 2x4), power supply, arduino board, 4 AC outlets, 4 peristaltic pumps, an upper deck for sensor hardware, front 20x4 LCD display, 2x2 button matrix, DHT sensor and beeper slots, and a variety of other little things. It can be oriented a variety of different ways to suit your needs, or modified to your heart's content.
 
-The [FreeCAD source](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/Hydro%20Controller%20Box.FCStd) is provided as well as the [.STL files](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/tree/develop/extra).
+The FreeCAD source is provided as well as the .STL files - [download link](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/Hydro%20Controller%20Box.zip).
 
 ## 3D Printable Hydro Nutrient Basket
 
@@ -25,4 +25,4 @@ The [FreeCAD source](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/b
 
 Another simple 3D printed basket that we built to store a variety of nutrient solutions in, such as two 8 oz. pH Up/Down bottles, or a single 1 liter liquid plant food bottle. It's internal storage room is 140mm x 60mm x 140mm. The mounting holes are 100mm apart and meant to be used with standard M4 bolts.
 
-As with the controller box, the [FreeCAD source](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/Hydro%20Nutrient%20Basket.FCStd) is provided as well as the [.STL file](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/Hydro%20Nutrient%20Basket.stl).
+The FreeCAD source is provided as well as the .STL file - [download link](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/Hydro%20Nutrient%20Basket.zip).
