@@ -1,4 +1,4 @@
-Inside of the extras/ folder of the library contains the following. Note that almost all of the components we reference tend to be very commonly available on a variety of consumer goods and hobbyist/DIY websites.
+Inside of the extra/ folder of the library contains the following goodies. Note that almost all of the components we reference tend to be commonly available on a variety of consumer electronic goods and hobbyist/DIY websites.
 
 ## BDLC + ESP8266 WiFi Breakout
 
