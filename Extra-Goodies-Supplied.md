@@ -7,7 +7,7 @@ Inside of the extra/ folder of the library contains the following goodies. Note 
 
 This simple breakout hooks up a bi-directional level-converter to an ESP8266 based WiFi module. It allows a 5v Arduino based board to talk to a 3.3v WiFi module, all contained in its own little breakout. This helps reduce the amount of clutter in DIY building these controllers.
 
-Provided are the [Gerber files](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/ArdWifiLvlCGerber.zip), which can be submitted to circuit fabrication websites such as PCBWay, etc. and have your own circuit board produced for you.
+Provided are the [Gerber files](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/ArdWifiLvlCGerber.zip), which can be submitted to circuit fabrication websites such as PCBWay, JLCPCB, etc. and have your own circuit board produced for you.
 
 You will however need to verify that your BDLC uses the same pinout, otherwise you can [fork and edit the circuit maker project](https://365.altium.com/files/E0B43FE2-649F-47BE-B946-F682D55922C9).
 
