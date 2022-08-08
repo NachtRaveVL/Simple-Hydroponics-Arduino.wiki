@@ -1,15 +1,21 @@
 Inside of the extra/ folder of the library contains the following goodies. Note that almost all of the components we reference tend to be commonly available on a variety of consumer electronic goods and hobbyist/DIY websites.
 
-## BDLC + ESP8266 WiFi Breakout
+## 5v to 3.3v BDLLC + ESP8266 WiFi Breakout
 
-![](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/ArdWifiLvlCGerber1.jpg)
-![](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/ArdWifiLvlCGerber2.jpg)
+![](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/Arduino-BDLLC-ESPWifi-T1.jpg)
+![](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/Arduino-BDLLC-ESPWifi-T2.jpg)
 
-This simple breakout hooks up a bi-directional level-converter to an ESP8266 based WiFi module. It allows a 5v Arduino based board to talk to a 3.3v WiFi module, all contained in its own little breakout. This helps reduce the amount of clutter in DIY building these controllers.
+This simple breakout hooks up a bi-directional logic level converter (BDLLC) to a serial-based ESP8266 WiFi module (aka ESP-01). It allows a 5v Arduino based board to talk to a 3.3v WiFi module, all contained in its own little breakout. This helps reduce the amount of clutter in DIY building these controllers. Note that these breakouts do not have an on-board 3.3v regulator and cannot be programmed while seated in the breakout (there are very inexpensive programmers for such, however). Also note that the 3.3v power coming off many Arduinos is not powerful enough to drive the ESP8266 WiFi module, and will likely require a proper 3.3v power source.
 
-Provided are the [Gerber files](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/ArdWifiLvlCGerber.zip), which can be submitted to circuit fabrication websites such as PCBWay, JLCPCB, etc. and have your own circuit board produced for you.
+Provided are the [Gerber files for older type-1 BDLCCs](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/Arduino-BDLLC-ESPWifi-T1.zip) and [Gerber files for newer type-2 BDLCCs](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/Arduino-BDLLC-ESPWifi-T2.zip), which can be submitted to circuit fabrication websites such as PCBWay, JLCPCB, etc. and have your own circuit board produced for you. You can also [fork and edit the type-1 circuit maker project](https://365.altium.com/files/87DDC4EC-87A7-4F5F-9953-CAB7E331FD4A) or [fork and edit the type-2 circuit maker project](https://365.altium.com/files/17D2563C-F373-4E99-8A80-0CD195672049).
 
-You will however need to verify that your BDLC uses the same pinout, otherwise you can [fork and edit the circuit maker project](https://365.altium.com/files/E0B43FE2-649F-47BE-B946-F682D55922C9).
+## 5v to 3.3v(+R) BDLLC + SPI SRAM + ESP8266 WiFi(+P) Breakout
+
+![](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/Arduino-BDLLC-SPIRAM-ESPWiFi.jpg)
+
+This more advanced breakout hooks up a BDLLC to both a 32KB SPI SRAM chip and a serial-based ESP8266 WiFi module (aka ESP-01). This allows constrained 5v Arduinos (like the ATMega2560) to actually have the memory and WiFi needed to bring it more up to par with other MCUs that work well for Hydruino. It will require two 10k 1/4W resistors, a 23K256 SRAM chip (available from Mouser, DigiKey, etc.), a 3v3 regulator (either MOSFET or 3.3v step-down module), a BDLLC (newer type-2 only /w Vcc/GND in middle), a jumper to put it in write-enable (WE) or write-protect (WP) mode, and a standard push button reset switch. This breakout supports programming the ESP WiFi module as well as providing on-board 3.3v source. You will also need to enable external SRAM support (aka virtual memory) in the header defines of the controller.
+
+Provided are the [Gerber files](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/Arduino-BDLLC-SPIRAM-ESPWiFi.zip), which can be submitted to circuit fabrication websites such as PCBWay, JLCPCB, etc. and have your own circuit board produced for you. You can also [fork and edit the circuit maker project](https://365.altium.com/files/C60C5481-C931-4C1E-9165-62173BD8E894).
 
 ## 3D Printable Hydro Controller Box
 
