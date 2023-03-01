@@ -7,7 +7,7 @@
 * [Actuators](Actuators) - Objects able to manipulate the physical world
 * [Sensors](Sensors) - Objects able to sense the physical world
 * [Crops](Crops) - Objects that control the feeding habits of a plant
-* [Reservoirs](Reservoirs) - Objects that contain fluid (also contains info on defining custom user additive data)
+* [Reservoirs](Reservoirs) - Objects that manage a contained fluid (also contains info on defining custom user additive data)
 * [Rails](Rails) - Objects that manage power demands and availability
 * [Triggers](Triggers) - Objects that tell when something happened
 * [Balancers & Scheduling](Balancers-&-Scheduling) - Objects that manage mixing things together & daily process task management
