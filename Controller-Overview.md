@@ -28,7 +28,7 @@ Linkages between objects, specified by the end user during system configuration,
 
 Feed reservoirs act as both a main liquid mixing container and feed channel that feeds the various crops when its feed pumps are engaged. Feedings occur via crops signaling for such, either on a feeding on/off timer or driven by a feeding trigger, such as one with a linkage to a soil moisture sensor. Additionally, feedings can be customized on a weekly dosing schedule, as well as set up to use a variety of various custom additives, so long as each has their own dosing pump. Custom crop data can be configured as needed, as well as suggested feeding charts be copied over, near verbatim, and Hydruino will figure out the rest - although we do recommend growing the same kind of crop (or ones with very similar nutrient requirements) with similar starting sow dates in any similar channel so that feedings aren't averaged out, potentially causing issues.
 
-### Limitations
+## Limitations
 
 #### Storage
 
