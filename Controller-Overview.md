@@ -30,6 +30,6 @@ Feed reservoirs act as both a main liquid mixing container and feed channel that
 
 ### Limitations
 
-The limit to how much Hydruino can keep track of and manage depends entirely on how much free RAM is available on the MCU used. Hydruino is programmed with extreme RAM limitations in mind, targeted to a minimum Mega2560-like spec (256kB FLASH, 8kB RAM), and does its best to instead prefer longer and more costly operations to instead save on memory usage. That's okay though, as the device most the time will sit in a loop waiting for things to happen.
+#### Storage
 
-While Hydruino is not meant to be a replacement for more costly control and automation systems that do similar, if not better, it is meant for the common person to reduce their overall consumption via relatively cheap and readily available consumer-grade components and some free time on their hands.
+The limit to how much Hydruino can keep track of and manage depends entirely on how much Flash, free RAM, are open I/O pins are available on the MCU used. Hydruino is programmed with microcontroller-level RAM limitations in mind (doing its best to instead prefer longer and more costly operations to save on memory usage), and is targeted to a minimum Mega2560-like spec (256kB Flash, 8kB RAM) for the simple example / bare-bones system sketch. Larger sketches, such as the full system example sketch, will require a more modern MCU, but may also require exporting of library data to an external storage device (such as SD card or EEPROM - see data writer example) if not enough Flash space is available.
