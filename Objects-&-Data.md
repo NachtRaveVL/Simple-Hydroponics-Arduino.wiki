@@ -1,6 +1,6 @@
 ## Basics
 
-Objects and data are specific inside of Hydruino, as they accomplish two different but related things.
+Objects and Data are specific inside of Hydruino, as they accomplish two different but related things.
 
 ### Objects
 
