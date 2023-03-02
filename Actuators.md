@@ -16,7 +16,7 @@ Actuators come in three main flavors: relay-based binary (on/off), relay-based p
 
 ### Activation Handles
 
-To enable an actuator, you must first grab a proper `ActivationHandle` object, which defines that particular activation's setup parameters, and can be thought of as a hallway pass - don't lose it. An `ActuatorAttachment` object is helpful in this case since it manages just such an object, but regardless, a call is expected to `setupActivation()` prior to enabling that activation with 'enableActivation()'. A call to `disableActivation()` can also be used to deactivate that activation.
+To enable an actuator, you must first grab a proper `ActivationHandle` object, which defines that particular activation's setup parameters, and can be thought of as a hallway pass - don't lose it. An `ActuatorAttachment` object is helpful in this case since it manages just such an object, but regardless, a call is expected to `setupActivation()` prior to enabling that activation with `enableActivation()`. A call to `disableActivation()` can also be used to deactivate that activation.
 
 Any `Actuator` object is free to choose how to respond to activation handles, as there can be numerous different objects that are requesting activation at once, possibly at different driving intensities/directions. Actuators use their `enableMode` setting to determine how to resolve these multiple-handle request situations, with the default option being to run all activations in parallel at the highest driving intensity value. Other options include being able to serialize activation, and responding one-by-one in different orderings.
 
