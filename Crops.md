@@ -10,4 +10,4 @@ Crops come in variety of types: timed crops (e.g. on-time/off-time feed timer), 
 
 ### Supported Crops
 
-See [Crops Data & Library](Crops-Data-&-Library) for supported crop types specified by the `CropType` enumeration.
+See [Crops Data & Library](Crops-Data-&-Library) for supported crop types.
