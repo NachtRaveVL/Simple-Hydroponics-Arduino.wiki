@@ -95,15 +95,13 @@ While many crops are already programmed into the system, custom crop data can al
 
 As of this writing, the kinds of crop data that is available/can be customized in Hydruino include:
 - Name of crop
-- Weekly growing phases & total grow weeks (including lifecycle length if perennial)
-- Daily light hours per growth stage
+- Weekly growing phases & total grow weeks
+- Daily light hours needed per growth stage
 - pH and TDS/EC ranges (overall/base - for custom additives, see [Reservoirs](Reservoirs))
 - Temperature ranges for both feed water and crop itself
 - Nightly feed reduction multiplier (if needed)
-- Flags including invasiveness, largeness, if it's perennial (grows back), benefits from pruning/spraying, and allergy/house pet toxicity.
+- Flags including invasiveness, largeness, if it's perennial (grows back every year), benefits from pruning/spraying, and allergy/house pet toxicity.
 
 ## Crops Library
 
-The Crops Library is a Singleton inside of Hydruino that allows users to check-out crop data (like checking out a library book), and then later return that data back to the library (which then may deallocate such to save on memory, if not being used elsewhere). While the data is "checked-out," it is guaranteed to stay allocated. Default crop data (non-custom) is kept stored as JSON data inside of FLASH PROGMEM, and then deserialized as needed. This allows the system to only have allocated what it needs, and return or cache such as needed when memory gets low.
-
-A simple shortcut to this mechanism is the convenience constructor for `HydroponicsCropLibData` that allows one to simply pass the `CropType` enumeration to it that then populates the structure with the relevant crop data. In the case of custom crop data, it can then be modified, and then saved back to the Crops Library if desired.
+The Crops Library is a Singleton inside of Hydruino that allows users to check-out crop data (like checking out a library book), and then later return that data back to the library (which then may deallocate such to save on memory, if not being used elsewhere). While the data is "checked-out," it is guaranteed to stay allocated. Default crop data (non-custom) is kept stored either as minified JSON data inside of Flash or externalized to SD card or EEPROM, and deserialized as needed. This allows the system to only have crop data allocated for what it needs, and returns or caches any vitals as needed when memory gets low.
