@@ -1,6 +1,6 @@
 ## Basics
 
-An `Actuator` is a controller object that can perform a function on something in the physical world. Examples include pumps, heaters, fans, and others. Actuators primarily are concerned with engaging a device at some intensity, direction, and optionally for a set time, a lot of which is typically managed by the feeding Scheduler or one of its Balancers.
+An `Actuator` is a controller object that can perform a function on something in the physical world. Examples include pumps, heaters, fans, and others. Actuators primarily are concerned with engaging a device at some driving intensity, direction, and optionally for a set time, a lot of which is typically managed by the feeding Scheduler or one of its Balancers.
 
 Actuators come in three main flavors: relay-based binary (on/off, e.g. water heater), relay-based pump (on/off, e.g. water/peristaltic pumps), and PWM-based analog (pulse width modulation, e.g. speed-variable exhaust fan).
 
