@@ -6,7 +6,7 @@ The Scheduler, once enough crops are reporting as hungry, will start the feeding
 
 If all plants being grown by a given feed reservoir are exactly the same, you may instead opt to use a single crop object instead of one for each planter (thus saving on RAM) by using the `feedingWeight` parameter. Other groupings can also be organized similarly, but keep in mind doing so may require setting this custom weight modifier so that feed water requirements are averaged-out correctly.
 
-Crops come in variety of types: timed crops (e.g. on-time/off-time feed timer), and adaptive crops (e.g. soil moisture level feeding triggered).
+Crops come in a variety of types: timed crops (e.g. on-time/off-time feed timer), and adaptive crops (e.g. soil moisture level feeding triggered).
 
 ### Supported Crops
 
