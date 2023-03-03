@@ -1,12 +1,11 @@
 ## Basics
 
-Reservoirs is the name given to liquid containers that hold onto a volume of liquid in a hydroponics system. Reservoirs are primarily concerned with their ability to determine their "filled" or "empty" status. Such is used when pumps are told to pump, such that when a reservoir is empty the pump will automatically shut itself off. Likewise, during feeding, the Scheduler will ensure the feed reservoir is topped off with water before it attempts to balance pH and nutrients.
+A `Reservoir` is a controller object that can manage a contained volume of fluid/liquid, and gives an attachment point for related crops and sensors. Reservoirs are primarily concerned with their ability to determine their "filled" or "empty" statuses. Such is used when pumps are told to pump, such that when a reservoir is empty the pump will automatically shut itself off. Likewise, during feeding, the Scheduler will ensure the feed reservoir is topped off with water before it attempts to balance pH and nutrients.
 
-Reservoirs come in three main flavors: liquid reservoirs (good for holding onto various mixing solutions), feed reservoirs (the reservoir water used for feeding a bunch of Crops), and infinite pipe reservoirs (basically your drainage pipes and water mains - can be thought of as 'infinite').
+Reservoirs come in a variety of types: fluid reservoirs (good for holding onto various mixing solutions), feed reservoirs (the reservoir water used for feeding a bunch of Crops), and infinite pipe reservoirs (basically your drainage pipes and water mains - can be thought of as 'infinite').
 
 ### Supported Reservoirs:
 
-As of this writing, the following reservoir types are programmed into Hydruino (specified by the `ReservoirType` enumeration):
 - **Feed water**: reservoir that will be used in the feeding of Crops
 - **Drainage water**: reservoir used to dump used water into (if available/depending on system setup)
 - **Nutrient premix**: premix nutrient solution that increases TDS measure (used for both A and B base types, so long as 1:1 dosing)
@@ -21,6 +20,6 @@ While using premix nutrients is already programmed into the system, custom addit
 
 As of this writing, the kinds of additive data that is available/can be customized in Hydruino include:
 - Name of additive
-- Weekly feed multipliers (up to 16 weeks - expected to be entered as percentages, but can be specified in mL/L or mL/gal too)
+- Weekly dosing multiplier (up to 16 weeks, used during feed water balancing)
 
-Also note that, by default, Hydruino's Scheduler also gets up to 16 custom weeks of weekly feed multipliers for base nutrient premix, which is by default initialized to a default basic feeding chart (but still customizable). Additionally, the last grow week can be set as a Flush week where only fresh water feeds through any feed channels (nutrient feed multipliers for last week being zero'ed).
+Also note that, by default, Hydruino's Scheduler also gets up to 16 custom weeks of weekly feed multipliers for the base nutrient premix, which is by default initialized to a default basic feeding chart (but still customizable). Additionally, the last grow week can be set as a Flush week where only fresh water feeds through any feed channels (nutrient feed multipliers for last week being zero'ed).
