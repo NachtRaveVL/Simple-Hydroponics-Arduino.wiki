@@ -1,34 +1,98 @@
-Inside of the extra/ folder of the library contains the following goodies. Note that almost all of the components we reference tend to be commonly available on a variety of consumer electronic goods and hobbyist/DIY websites.
+# Extra Goodies Supplied
 
-## 5v to 3.3v BDLLC + ESP8266 WiFi Breakout
+The Hydruino repository contains more than the core `src` directory.
 
-![](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/Arduino-BDLLC-ESPWifi-T1.jpg)
-![](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/Arduino-BDLLC-ESPWifi-T2.jpg)
+Several supplied examples and support files are useful for learning the architecture, validating changes, and preparing a real controller.
 
-This simple breakout hooks up a bi-directional logic level converter (BDLLC) to a serial-based ESP8266 WiFi module (aka ESP-01). It allows a 5v Arduino based board to talk to a 3.3v WiFi module, all contained in its own little breakout. This helps reduce the amount of clutter in DIY building these controllers. Note that these breakouts do not have an on-board 3.3v regulator and cannot be programmed while seated in the breakout (there are very inexpensive programmers for such, however). Also note that the 3.3v power coming off many Arduinos is not powerful enough to drive the ESP8266 WiFi module, and will likely require a proper 3.3v power source.
+## Examples
 
-Provided are the [Gerber files for older type-1 BDLCCs](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/Arduino-BDLLC-ESPWifi-T1.zip) and [Gerber files for newer type-2 BDLCCs](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/Arduino-BDLLC-ESPWifi-T2.zip), which can be submitted to circuit fabrication websites such as PCBWay, JLCPCB, etc. and have your own circuit board produced for you. You can also [fork and edit the type-1 circuit maker project](https://365.altium.com/files/87DDC4EC-87A7-4F5F-9953-CAB7E331FD4A) or [fork and edit the type-2 circuit maker project](https://365.altium.com/files/17D2563C-F373-4E99-8A80-0CD195672049).
+The current `develop` branch includes:
 
-## 5v to 3.3v(+R) BDLLC + SPI SRAM + ESP8266 WiFi(+P) Breakout
+### `examples/SimpleDWC`
 
-![](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/Arduino-BDLLC-SPIRAM-ESPWiFi.jpg)
+A compact deep-water-culture example.
 
-This more advanced breakout hooks up a BDLLC to both a 32KB SPI SRAM chip and a serial-based ESP8266 WiFi module (aka ESP-01). This allows constrained 5v Arduinos (like the ATMega2560) to actually have the memory and WiFi needed to bring it more up to par with other MCUs that work well for Hydruino. It will require two 10k 1/4W resistors, a 23K256 SRAM chip (available from Mouser, DigiKey, etc.), a 3v3 regulator (either MOSFET or 3.3v step-down module), a BDLLC (newer type-2 only /w Vcc/GND in middle), a jumper to put it in write-enable (WE) or write-protect (WP) mode, and a standard push button reset switch. This breakout supports programming the ESP WiFi module as well as providing on-board 3.3v source. You will also need to enable external SRAM support (aka virtual memory) in the header defines of the controller.
+This is useful when learning the basic relationship between a feed reservoir, sensors, actuators, and a small number of crops.
 
-Provided are the [Gerber files](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/Arduino-BDLLC-SPIRAM-ESPWiFi.zip), which can be submitted to circuit fabrication websites such as PCBWay, JLCPCB, etc. and have your own circuit board produced for you. You can also [fork and edit the circuit maker project](https://365.altium.com/files/C60C5481-C931-4C1E-9165-62173BD8E894).
+### `examples/VerticalNFT`
 
-## 3D Printable Hydro Controller Box
+The primary example for a more complete hydroponic system.
 
-![](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/Hydro%20Controller%20Box.jpg)
+It is a good place to see how setup defines, object creation, storage, and controller features are assembled in one project.
 
-This is a simple 3D printed enclosure that we built to store a variety of sensor electronics inside of - its own little project case if you will. It has enough space for up to 8 relays (stacked 2x4), power supply, arduino board, 4 AC outlets, 4 peristaltic pumps, an upper deck for sensor hardware, front 20x4 LCD display, 2x2 button matrix, DHT sensor and beeper slots, and a variety of other little things. It can be oriented a variety of different ways to suit your needs, or modified to your heart's content.
+### `examples/FullSystem`
 
-The FreeCAD source is provided as well as the .STL files - [download link](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/raw/develop/extra/Hydro%20Controller%20Box.zip). If you enjoy it, show it some [love on Thingiverse](https://www.thingiverse.com/thing:5432680).
+A broad system build intended for larger MCUs where code size is less constrained.
 
-## 3D Printable Hydro Nutrient Basket
+This is useful when a feature-rich UI and runtime configuration are more important than minimizing Flash usage.
 
-![](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/blob/develop/extra/Hydro%20Nutrient%20Basket.jpg)
+### `examples/DataWriter`
 
-Another simple 3D printed basket that we built to store a variety of nutrient solutions in, such as two 8 oz. pH Up/Down bottles, or a single 1 liter liquid plant food bottle. It's internal storage room is 140mm x 60mm x 140mm. The mounting holes are 100mm apart and meant to be used with standard M4 bolts.
+Exports built-in library data to supported external storage.
 
-The FreeCAD source is provided as well as the .STL files - [download link](https://github.com/NachtRaveVL/Simple-Hydroponics-Arduino/raw/develop/extra/Hydro%20Nutrient%20Basket.zip). If you enjoy it, show it some [love on Thingiverse](https://www.thingiverse.com/thing:5432684).
+Use it when `HYDRO_DISABLE_BUILTIN_DATA` is used to save program Flash or when preparing an external crop-data library.
+
+## Host-Side Tests
+
+Logic tests can run without an Arduino:
+
+```sh
+cmake -S tests -B build-host
+cmake --build build-host
+ctest --test-dir build-host --output-on-failure
+python3 tests/validate_source.py
+```
+
+The host suite is the fastest way to validate source-data assumptions, scheduler logic, balancer behavior, serialization helpers, and other code that does not require MCU peripherals.
+
+## Hardware Tests Still Matter
+
+Host tests cannot prove:
+
+* Actual ADC accuracy
+* I2C or OneWire electrical behavior
+* Relay timing
+* Pump flow
+* Sensor noise
+* Power-supply capacity
+* GPIO voltage compatibility
+* Real fluid mixing
+* Plant response
+
+Use host tests for software logic and real hardware for the parts that depend on physics.
+
+## Optional UI
+
+Hydruino can be compiled without the GUI or with tcMenu-based UI support.
+
+Depending on the target, supported display and input options can include LCD, OLED, TFT, touch, keypads, joysticks, encoders, and buttons.
+
+The exact driver libraries are selected through the project configuration and compile-time options.
+
+## Optional Networking
+
+The library can support WiFi, external ESP-AT WiFi, or Ethernet when enabled.
+
+MQTT and remote UI features build on those connections.
+
+None of these are required for the base controller to schedule watering, regulate the environment, or use local storage.
+
+## External Storage
+
+EEPROM and SD storage can be used for:
+
+* System configuration
+* Autosave
+* Logs
+* Published CSV data
+* Externalized library data
+
+Keeping a copy of known-good configuration outside the controller is useful when experimenting with new firmware or data formats.
+
+## `extra`
+
+The repository's `extra` directory includes support material such as selected device documentation and project-related files.
+
+Always check the exact part number and revision against the hardware actually fitted to the controller.
+
+A PDF bundled with the project is a convenience, not proof that every module sold under a similar product name has the same electrical design.
