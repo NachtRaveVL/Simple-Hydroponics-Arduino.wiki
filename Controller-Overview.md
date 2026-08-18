@@ -1,43 +1,115 @@
-## Introduction
+# Controller Overview
 
-#### What is it?
+Hydruino provides a common controller around the physical parts of a hydroponic grow system. It keeps track of objects, time, storage, sensor polling, automation, scheduling, logging, and optional user interfaces.
 
-Hydruino is an Arduino-based automation controller program that automates the growing of various common plants via the use of consumer-grade off-the-shelf equipment available at many different hobbyist and aquarium stores. It's intended to be used by anyone interested in throwing some fun hobbyist electronics together and growing some of their own food, using low-power IoT Arduino-compatible microcontrollers (MCUs).
+The current `develop` architecture is built around small objects with clear jobs rather than one monolithic controller routine.
 
-#### What are some uses of it?
+## Core Control Flow
 
-It can be set up as a fun classroom experiment managed by a knowledgeable teacher, as well as a weekend project thrown together by someone who enjoys tinkering. It can be a gift to a loved one, as well as just a fun project to experiment with. It can also be set up to manage small to medium sized grow farms, so long as your microcontroller has the capacity to keep track of everything.
+A typical closed-loop control path looks like this:
 
-#### What's it cost?
+1. A **sensor** takes a measurement.
+2. The measurement contains a value, units, timestamp, and polling frame.
+3. A **trigger** or **balancer** consumes the relevant measurement row.
+4. A trigger reports a state change, or a balancer decides whether the measured value needs to increase or decrease.
+5. One or more **actuators** receive activation requests.
+6. The actuator checks its parent reservoir and power rail before enabling.
+7. New measurements feed back into the process until the target condition is reached.
 
-Hydruino is distributed for free using the non-restrictive MIT license: do whatever you want with it, modify it and redistribute it however you wish, we ask for nothing in return, but also offer zero guarantees. However, if you find this program to be useful and you would like to help support its furthered development please consider a subscription to our [Patreon](www.patreon.com/nachtrave).
+Crop feeding adds another layer:
 
-## Overview
+1. A **crop** tracks its growth week and crop phase.
+2. Crop targets come from the crop library.
+3. Crops are attached to a **feed reservoir**.
+4. The feed reservoir acts as the environmental hub for that feeding channel.
+5. The **scheduler** combines the needs of the attached crops and manages feeding, dosing, aeration, draining, lighting, and related stages.
 
-Hydruino manages a digital copy of what equipment you have available, and then figures out, based upon the system you have programmed into it, how best to utilize it. This includes turning on and off the grow lights, managing water pumps (including peristaltic dosing pumps), balancing pH/TDS before feedings, amongst a variety of other activities like running daily scheduling processes.
+See [[Balancers & Scheduling]] for the process details.
 
-### Usage
+## Controller Responsibilities
 
-Hydruino is expected to be ran either as a library that one programs against in their own Arduino sketch, or as one of the examples that offers various complete programs for common setups. The best option is of course to simply build the full system example through the Arduino IDE after installing it from the Libraries Manager - in either case, it will be required to at least view the top of the example sketch to ensure your MCU's pin connections match.
+The `Hydruino` controller owns the system-wide services used by the objects. These include:
 
-### How it Works
+* Object registration and lookup
+* Main update processing
+* RTC and system time
+* Location information used for sunrise, sunset, and natural-light calculations
+* EEPROM, SD card, and optional WiFi-backed storage
+* Autosave and configuration loading
+* Sensor polling timing
+* Scheduler, logger, and publisher state
+* Optional networking
+* Optional local and remote UI support
+* Unit and measurement-mode settings
 
-Hydruino interacts with the various actuators that can independently enable/disable the various equipment in use (such as an AC socket on relay), but also expects to interact with a variety of sensors, both analog and digital, each with their own savable user calibration data. Whatever sensor data is available is utilized to make the best decisions on how to grow the plants being grown, which are linked together via attachments. Power management can also be set up to limit total equipment activations allowed at once to maintain power to already active equipment.
+The object classes do the hardware-specific or domain-specific work. The controller gives them a common environment in which to operate.
 
-Attachments between objects, specified by the end user during system configuration, allow specialized behavior between such objects to occur, such as solution reservoirs containing pH-Up in one and pH-Down in another being used to maintain proper alkalinity of feed water during feedings. Other common configurations can include using an exhaust or circulation fan to activate when CO2 levels dip or a grow tent gets too warm, or using a water heater before feeding to warm the water to a more tropical temperature (useful in cold weather climates).
+## Configuration and Startup
 
-Feed reservoirs act as both a main liquid mixing container and feed channel that feeds the various crops when its feed pumps are engaged. Feedings occur via crops signaling for such, either on a feeding on/off timer or driven by a feeding trigger, such as one with an attachment to a soil moisture sensor. Additionally, feedings can be customized on a weekly dosing schedule, as well as set up to use a variety of various custom additives, so long as each has their own dosing pump. Custom crop data can be configured as needed, as well as suggested feeding charts be copied over, near verbatim, and Hydruino will figure out the rest.
+A system can start from a programmatically created configuration or load a saved configuration from supported storage.
 
-## Limitations
+Configuration data can be represented as human-readable JSON or compact binary data. System data includes the active measurement mode, time-zone offset, polling interval, autosave settings, location, and scheduler/logger/publisher settings.
 
-#### Multi-Crop Feeding Channel
+Objects also serialize their own state. This allows a system made from crops, sensors, actuators, reservoirs, and rails to be reconstructed from saved data.
 
-We recommend growing the same kind of crop (or ones with very similar nutrient requirements) with similar starting sow dates in any similar feed reservoir/channel so that feedings aren't averaged out too broadly, potentially causing issues.
+See [[Objects & Data]] for how identities, revisions, and serialization work.
 
-#### Growth Parameter Setpointing
+## Time and Location
 
-Feed parameters are specified weekly, using multipliers to adjust feed concentration used during feeding. Some feed parameters, such as pH, CO2 level, etc., may have a reduced range of setpointing available (i.e. to just that of a few specific growth phases).
+Hydruino uses time for far more than displaying a clock. Growth weeks, watering cadence, lighting schedules, reporting, autosave, and daily scheduler transitions all depend on it.
 
-#### MCU Storage
+For a fully offline build, an RTC is the normal time source. A GPS receiver can be added, but it is not required if the installation location is known.
 
-The limit to how much Hydruino can keep track of and manage depends entirely on how much Flash, free RAM, and open I/O pins are available on the MCU used. Hydruino is programmed with microcontroller-level RAM limitations in mind (doing its best to instead prefer longer and more costly operations to save on memory usage), and is targeted to a minimum Mega2560-like spec (256kB Flash, 8kB RAM) for the simple example / bare-bones system sketch. Larger sketches, such as the full system example sketch, will require a more modern MCU (512kB+ Flash, 32kB+ RAM), but may also require exporting of library data to an external storage device (such as SD card or EEPROM - see data writer example) if not enough Flash space is available.
+The project uses SolarCalculator for solar-position and twilight calculations. This allows natural-light scheduling without an Internet service.
+
+## Networking Is Optional
+
+WiFi, external ESP-AT WiFi, Ethernet, MQTT, and remote GUI features are compile-time or setup options.
+
+A basic controller does not need a network connection. The local scheduler and control logic continue to depend on local time, measurements, and configured objects rather than a cloud service.
+
+This matters for grow systems because the automation should not become dependent on an external service remaining available.
+
+## UI Modes
+
+The project supports different UI footprints.
+
+* **Disabled UI** removes the GUI code for constrained devices.
+* **Minimal UI** keeps the compiled system smaller and is intended for builds where the object structure is mostly established in the sketch.
+* **Full UI** targets larger MCUs and includes a broader set of runtime configuration features.
+
+The GUI is based on tcMenu and can work with a range of displays and input devices when those features are enabled.
+
+## Host Tests
+
+The `develop` branch includes host-side tests that can be run without an Arduino connected.
+
+```sh
+cmake -S tests -B build-host
+cmake --build build-host
+ctest --test-dir build-host --output-on-failure
+python3 tests/validate_source.py
+```
+
+These tests are especially useful for scheduler, balancer, source-data, serialization, and other logic that does not require real MCU peripherals.
+
+Hardware validation is still required for electrical behavior, device timing, sensor libraries, pumps, relays, and other physical I/O.
+
+## Source Map
+
+The most useful source files when learning the controller are:
+
+* `src/Hydruino.h` and `src/Hydruino.cpp` - main controller
+* `src/HydroObject.*` - object model
+* `src/HydroSensors.*` - sensors
+* `src/HydroActuators.*` - actuators and pumps
+* `src/HydroReservoirs.*` - reservoirs and feeding channels
+* `src/HydroCrops.*` - crop objects
+* `src/HydroCropsLibrary.*` - crop database loading
+* `src/HydroBalancers.*` - closed-loop environmental control
+* `src/HydroScheduler.*` - feeding and lighting process coordination
+* `src/HydroMeasurements.*` - measurement representation
+* `src/HydroTriggers.*` - threshold and range state detection
+* `src/HydroRails.*` - power-capacity controls
+
+The `examples` directory is the best place to see those pieces assembled into complete systems.
