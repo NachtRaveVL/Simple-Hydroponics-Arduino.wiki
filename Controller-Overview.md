@@ -2,7 +2,7 @@
 
 Hydruino provides a common controller around the physical parts of a hydroponic grow system. It keeps track of objects, time, storage, sensor polling, automation, scheduling, logging, and optional user interfaces.
 
-The current `develop` architecture is built around small objects with clear jobs rather than one monolithic controller routine.
+The architecture is built around small objects with clear jobs rather than one monolithic controller routine.
 
 ## Core Control Flow
 
@@ -82,34 +82,10 @@ The GUI is based on tcMenu and can work with a range of displays and input devic
 
 ## Host Tests
 
-The `develop` branch includes host-side tests that can be run without an Arduino connected.
+Hydruino includes host-side tests that can be run without an Arduino connected.
 
 ```sh
 cmake -S tests -B build-host
 cmake --build build-host
 ctest --test-dir build-host --output-on-failure
 python3 tests/validate_source.py
-```
-
-These tests are especially useful for scheduler, balancer, source-data, serialization, and other logic that does not require real MCU peripherals.
-
-Hardware validation is still required for electrical behavior, device timing, sensor libraries, pumps, relays, and other physical I/O.
-
-## Source Map
-
-The most useful source files when learning the controller are:
-
-* `src/Hydruino.h` and `src/Hydruino.cpp` - main controller
-* `src/HydroObject.*` - object model
-* `src/HydroSensors.*` - sensors
-* `src/HydroActuators.*` - actuators and pumps
-* `src/HydroReservoirs.*` - reservoirs and feeding channels
-* `src/HydroCrops.*` - crop objects
-* `src/HydroCropsLibrary.*` - crop database loading
-* `src/HydroBalancers.*` - closed-loop environmental control
-* `src/HydroScheduler.*` - feeding and lighting process coordination
-* `src/HydroMeasurements.*` - measurement representation
-* `src/HydroTriggers.*` - threshold and range state detection
-* `src/HydroRails.*` - power-capacity controls
-
-The `examples` directory is the best place to see those pieces assembled into complete systems.
