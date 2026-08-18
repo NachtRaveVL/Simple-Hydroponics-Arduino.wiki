@@ -1,6 +1,6 @@
 # Hydruino Wiki
 
-Hydruino is a configurable automation controller for hydroponic grow systems built around Arduino-compatible microcontrollers. The current `develop` branch is **Simple-Hydroponics-Arduino v0.7.0.0**.
+Hydruino is a configurable automation controller for hydroponic grow systems built around Arduino-compatible microcontrollers. The current version is **Simple-Hydroponics-Arduino v0.7.0.0**.
 
 The project is designed so the controller can run completely offline. An RTC plus a known location is enough for normal time-based operation. GPS can provide location and time when fitted. WiFi, Ethernet, MQTT, remote UI access, and other network features are optional additions rather than requirements.
 
