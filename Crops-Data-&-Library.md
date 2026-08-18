@@ -1,107 +1,153 @@
-## Basics
+# Crops Data & Library
 
-Crop data is the essential building block of any Hydroponics system. It contains the information necessary to determine what the general feed parameters are, what any given crop's alkalinity should be, as well as the kind of environment needed for a given crop to be able to grow most effectively. While there are other parameters that can then fine-tune such even further, crop data is at its heart the basis for all crop-related decision making.
+Hydruino includes a built-in crop database so the scheduler can start with reasonable growth-stage and environmental targets.
 
-### Supported Crops
+The current `develop` branch contains **77 built-in crop profiles**.
 
-As of this writing, the following crops have their data pre-programmed into Hydruino (specified by the `CropType` enumeration):
+The database is intended as a useful starting point, not a substitute for cultivar-specific grow data or measurements from the real installation.
 
-- Aloe Vera
-- Anise
-- Artichoke
-- Arugula
-- Asparagus
-- Basil
-- Bean (common)
-- Bean (broad)
-- Beetroot
-- Black Currant
-- Blueberry
-- Bok-choi
-- Broccoli
-- Brussels Sprout
-- Cabbage
-- Cannabis (generic)
-- Capsicum
-- Carrots
-- Catip
-- Cauliflower
-- Celery
-- Chamomile
-- Chiccory
-- Chives
-- Cilantro
-- Coriander
-- Corn (sweet)
-- Cucumber
-- Dill
-- Eggplant
-- Endive
-- Fennel
-- Fodder
-- Flowers (generic)
-- Garlic
-- Ginger
-- Kale
-- Lavender
-- Leek
-- Lemon Balm
-- Lettuce (generic)
-- Marrow
-- Melon
-- Mint (generic)
-- Mustard Cress
-- Okra
-- Onions
-- Oregano
-- Pak-choi
-- Parsley
-- Parsnip
-- Pea (common)
-- Pea (sugar)
-- Pepino
-- Peppers (bell)
-- Peppers (hot)
-- Potato (common)
-- Potato (sweet)
-- Pumpkin
-- Radish
-- Rhubarb
-- Rosemary
-- Sage
-- Silverbeet
-- Spinach
-- Squash
-- Sunflower
-- Strawberries
-- Swiss Chard
-- Taro
-- Tarragon
-- Thyme
-- Tomato
-- Turnip
-- Watercress
-- Watermelon
-- Zucchini
-- & up to 8 custom crops
+## Crop Data Fields
 
-Please consult growing guides for any kind of crop you are growing. It is vital that you familiarize yourself with any specific growing requirements - especially the kind of space required, kind of supports needed (if any), ability to grow alongside other crops, and common maintenance needed to prevent infection and disease (pro-tip: recycling systems should use filters & UV cleaners, else use a drain-to-waste (DTW) setup).
+Each `HydroCropsLibData` record contains:
 
-Note that some plants, especially those from the Mint class, are very invasive and will tend to creep-over to other crop planters, potentially starving them of resources. Additionally, some crops produce very pungent odors and can be hazardous to people with allergies and to common housepets. While Hydruino does track many of these additional aspects in the flags section of its data (and may occasionally alert the user to such - e.g. pruning reminders, hostility to pets, etc.), it is up to you, the end user, to know what you're doing.
+* Crop type
+* Crop name
+* Total grow duration
+* Growth-phase durations
+* Daily light hours by phase
+* pH range
+* EC range
+* Night feeding multiplier
+* Water-temperature range
+* Air-temperature range
+* CO2 targets
+* Crop behavior flags
 
-## Crop Data & Customization
+## Canonical Units
 
-While many crops are already programmed into the system, custom crop data can also be set up and used instead. As of this writing, 8 additional custom crops can be specified by the system, which then get loaded and used when a [Crop](Crop) object is set up to use it. Note that crop-data is very memory intensive, however, and uses up memory very quickly - going ham can stress smaller MCUs.
+The built-in data uses these units:
 
-As of this writing, the kinds of crop data that is available/can be customized in Hydruino include:
-- Name of crop
-- Weekly growing phases & total grow weeks
-- Daily light hours needed per growth stage
-- pH and TDS/EC ranges (overall/base - for custom additives, see [Reservoirs](Reservoirs))
-- Temperature ranges for both feed water and crop itself
-- Nightly feed reduction multiplier (if needed)
-- Flags including invasiveness, largeness, if it's perennial (grows back every year), benefits from pruning/spraying, and allergy/house pet toxicity.
+| Field | Unit |
+| --- | --- |
+| `totalGrowWeeks` | weeks |
+| `phaseDurationWeeks` | weeks |
+| `dailyLightHours` | hours per day |
+| `phRange` | pH |
+| `tdsRange` | **EC in mS/cm** |
+| `nightlyFeedRate` | unitless multiplier |
+| `waterTempRange` | °C |
+| `airTempRange` | °C |
+| `co2Levels` | PPM |
 
-## Crops Library
+### About `tdsRange`
 
-The Crops Library is a Singleton inside of Hydruino that allows users to check-out crop data (like checking out a library book), and then later return that data back to the library (which then may deallocate such to save on memory, if not being used elsewhere). While the data is "checked-out," it is guaranteed to stay allocated. Default crop data (non-custom) is kept stored either as minified JSON data inside of Flash or externalized to SD card or EEPROM, and deserialized as needed. This allows the system to only have crop data allocated for what it needs, and returns or caches any vitals as needed when memory gets low.
+The field name is historical.
+
+In the current crop database it stores **electrical conductivity in mS/cm**, not TDS PPM.
+
+That distinction matters because EC and TDS values are not numerically interchangeable without choosing a conversion convention.
+
+The scheduler and tests should treat the built-in values according to the stored unit, not according to the legacy member name.
+
+## Growth Phases
+
+The phase-duration and daily-light arrays use the main crop phases defined by the library.
+
+A crop object calculates its current grow week from the sow date, then resolves the current crop phase.
+
+The scheduler uses that phase to choose the appropriate lighting and environmental targets.
+
+## Crop Flags
+
+Crop records can mark characteristics including:
+
+* Invasive
+* Vining
+* Large growth habit
+* Perennial
+* Toxic to common household pets
+* Benefits from pruning
+* Benefits from morning spraying
+
+These flags let the rest of the controller make maintenance or scheduling decisions without hard-coding plant names.
+
+They should still be treated as general guidance.
+
+## Why the Library Uses Checkout and Return
+
+Loading every crop profile into SRAM at once would waste scarce memory on many microcontrollers.
+
+`HydroCropsLibrary` therefore uses a checkout model.
+
+When a crop needs its data:
+
+1. The crop checks out the record.
+2. The library loads it if it is not already resident.
+3. A reference count records how many crops are using it.
+4. A crop returns the record when it is no longer needed.
+5. Unused data can be released.
+
+Several crops of the same type can therefore share one loaded crop-data record.
+
+## Built-In Flash Data
+
+Unless `HYDRO_DISABLE_BUILTIN_DATA` is defined, the built-in crop records are stored as JSON strings in program Flash/PROGMEM.
+
+This keeps the source data readable while avoiding permanent SRAM use.
+
+## External Crop Data
+
+The crop library can instead be pointed at:
+
+* SD-card crop data
+* EEPROM crop data
+
+The records can be JSON or binary depending on the selected storage mode.
+
+The `DataWriter` example is the reference for exporting library data to external storage.
+
+External data can save program Flash on constrained MCUs.
+
+## Custom Crop Data
+
+`setUserCropData()` can add or replace a crop record at runtime.
+
+`dropUserCropData()` removes user-supplied data.
+
+When user crop data changes, crops of that type are forced to check out the updated information and recalculate their growth parameters.
+
+This is useful for:
+
+* A known cultivar
+* A local nutrient program
+* A different lighting strategy
+* A custom plant not represented well by the defaults
+* Controlled experiments
+
+## Custom Additives
+
+Hydruino also supports custom additive data with weekly dosing-rate arrays.
+
+That is separate from crop data.
+
+The crop describes what the plant needs. Additive data describes how a custom concentrate is dosed into the nutrient system.
+
+## Treat the Database as an Engineering Baseline
+
+Environmental targets published for plants often vary between sources because the correct value depends on the whole grow method.
+
+Before relying on a profile, consider:
+
+* Cultivar
+* Growth phase
+* Substrate
+* Root-zone aeration
+* Light intensity and spectrum
+* Nutrient formulation
+* Water source
+* Temperature
+* Humidity and airflow
+* CO2 strategy
+* Sensor calibration
+
+The database gives Hydruino a coherent default model. The final grow recipe still needs validation in the actual system.
