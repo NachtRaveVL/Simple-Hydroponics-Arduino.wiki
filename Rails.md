@@ -1,15 +1,75 @@
-## Basics
+# Rails
 
-A `Rail` is a controller object that can manage power demands and availability. Rails primarily concern themselves with a power management strategy that allows Actuators to activate and stay activated, while providing a parent attachment point for such. When too many devices on the same power supply are active, power can be drained from and affect other devices operating unless some sort of mitigation strategy is used.
+Power rails give Hydruino a way to model electrical capacity before an actuator is allowed to turn on.
 
-Power rails come in two main flavors: simple counting-based (e.g. slotting), and regulated (e.g. power usage metered, requires `contPower` parameter set for Actuators).
+They are not a replacement for fuses, breakers, current limiting, or other hardware protection. They are an automation-level resource and interlock mechanism.
 
-### Supported Rails
+## Why Rails Exist
 
-- **AC 110V**: high AC power, main type used in US and others - used for powering water pumps, grow lights, etc.
-- **AC 220V**: higher AC power, more typical as main AC in EU and others but also used in US - similar in use to AC 110V
-- **DC 3V3**: small device DC power, used for powering smaller electronics
-- **DC 5V**: standard device DC power, used for powering basic componentry
-- **DC 12V**: strong DC power, used for powering more powerful componentry
-- **DC 24V**: high DC power, used for powering large equipment
-- **DC 48V**: higher DC power, used for powering even larger equipment
+A grow controller may have many actuators that are individually valid but cannot all run at once.
+
+Examples include:
+
+* Several large pumps on one supply
+* Heaters and grow lights sharing a limited circuit
+* A DC supply with a known current limit
+* A battery-powered installation with a strict load budget
+
+An actuator can attach to a rail. Before enabling, the actuator asks the rail whether activation is allowed.
+
+## Simple Rail
+
+`HydroSimpleRail` limits the number of simultaneously active devices.
+
+The rail tracks:
+
+* Current active count
+* Maximum active count
+
+This is intentionally simple.
+
+It works well when the connected loads are similar enough that "two devices at once" is a useful approximation.
+
+For example, if three identical pumps share a supply that can safely run two, a simple rail can prevent the third from starting until capacity becomes available.
+
+## Regulated Rail
+
+`HydroRegulatedRail` models an actual power limit.
+
+It adds:
+
+* Maximum configured power
+* Power-usage sensor attachment
+* Limit trigger
+
+The rail can use the measured load to decide whether another actuator may start.
+
+This is better suited to systems where connected devices have very different power consumption.
+
+## Continuous Power Usage
+
+Actuators can store a continuous power-usage measurement.
+
+That gives the rail and other controller logic information about the expected load of a device.
+
+Measured rail power and per-actuator expected power can be used together to make better activation decisions than a simple count alone.
+
+## Capacity Signals
+
+Rails expose a capacity signal so other parts of the controller can react when usable capacity changes.
+
+The important design idea is that high-level processes do not need to know the electrical details of every load. They request an actuator, and the rail decides whether the shared power resource can support it.
+
+## Hardware Protection Still Comes First
+
+A software rail can stop a requested activation. It cannot protect against:
+
+* A welded relay
+* Shorted wiring
+* Failed insulation
+* Incorrect conductor sizing
+* Ground faults
+* Water ingress
+* A controller crash that leaves external hardware energized
+
+Use appropriately rated hardware protection for the actual voltage, current, environment, and applicable electrical requirements.
