@@ -1,59 +1,151 @@
-## Basics
+# Objects & Data
 
-Objects and Data are specific inside of Hydruino, as they accomplish two different but related things.
+Hydruino represents the grow system as a collection of identifiable objects connected through attachments and linkages.
 
-### Objects
+The five main object families are:
 
-Objects, such as actuators and sensors, form the basis of the controller system. It gives all mainline objects the ability to be:
-- Identified by an Identity object that uniquely identifies it.
-- Wrapped in a `SharedPtr<>` reference for longer-than-current-scope usage & automatic management of memory allocation/deallocation.
-- Attachments to other objects, thus forming object chains that define connections, relationships, etc.
-- Custom RTTI so that non-RTTI architectures (such as AVR/SAM) can perform basic reflection.
-- Ability to be updated, resolve dynamic links, alerted to reduce memory consumption, and serialized in and out of storage.
-- Basic modified flag and revision tracking capabilities.
+* Actuators
+* Sensors
+* Crops
+* Reservoirs
+* Power rails
 
-### Data
+Balancers and triggers are normally **sub-objects**. They belong to larger system objects and share the identity and save-state relationship of their parent.
 
-Data, such as system and scheduler data, can be more thought of as the customization options of the system (model data). It gives the system the ability to:
-- Identify data chunks by a custom 4-char string (e.g. `HSYS` - which in binary serialization mode is exposed in hex dumps/editors and used as an initial check byte), or custom 4-byte Identity-like storage mechanism (for object storage, including class type used, explained below).
-- Provide a basic structure that can be easily chunked and serialized in/out of the system through both JSON (via ArduinoJSON) and direct binary.
-- Limit what needs saved so that only the data that is needing to be saved/loaded is saved/loaded (reducing memory fragmentation).
-- Tends to pack variant-exclusive data together with the use of union, to reduce memory consumption, be more versatile, as well provide the bare necessity for proper data storage (as opposed to Objects that prefer unpacked run data).
-- Custom RTTI so that non-RTTI architectures (such as AVR/SAM) can perform basic reflection.
-- Basic modified flag, version, and revision tracking capabilities.
+## Object Identity
 
-### SubObject/SubData Variants
+Every main object has a `HydroIdentity`.
 
-Both the Object and Data classes also come with their own SubObject and SubData variants. These Sub-variants are placed inside of parent Object/Data classes (aka composited), and provide a way for those objects to be reused. [Triggers](Triggers) are an excellent example of this mechanism, as the Trigger object itself is a SubObject type that can live inside of parent Object types like Crops, Reservoirs, etc., if the attachment is available/provided. From there, the Trigger SubData object embeds itself in the Trigger's parent's main Data object, which allows it to piggy-back off its serialization.
+An identity records:
 
-## Identity & Run-Time-Type-Identification (RTTI)
+* The broad object family
+* The object type within that family
+* A position index
+* A generated string key
+* A hashed numeric key
 
-For mainline Objects, the `Identity` class is used to identify an Object, and is associated with 4 values: an overall base type enumeration (what it is: actuator, sensor, etc.), object type enumeration (what kind it is: actuator type, sensor type, etc.), position index (to uniquely identify consecutive objects of the same kind), and a class type enumeration (to identify which class runs it), encoded into object-based Data as a series of 4 integers.
+The key allows the controller and serialized configuration to refer to the same logical object without depending on a raw C++ pointer.
 
-For non-object Data, a 4 character string is used to identify what kind of Data it is (and, as mentioned, be able to tell what it is when looking at a binary hex dump).
+This is important during save and restore. Pointer addresses are temporary. An object identity is stable enough to reconstruct the relationship later.
 
-The reason that Identity is split into 4-byte values is to allow the system to not just uniquely identify an object and what class it is, but also regenerate an entire key-string that then gets assigned to an object to be able to reference it by name. For example, a nutrient premix fluid reservoir may be assigned the key-string "NutrientPremix #1", which would be produced from an ID encoding of "3,2,0,0". This is because Reservoirs are base ID type 3 (from Identity), NutrientPremix being object type 2 (ReservoirType, in this case), index position 0 (first position, zero-indexed), and then class type 0 (for FluidReservoir).
+## Objects and Sub-Objects
 
-Note that the idea with key-strings is to allow human-readable naming of objects while in more-readable of storage formats (such as JSON), which get resolved to actual objects upon system launch. Additionally, this mechanism also allows us to reverse grab the `SharedPtr<>` instance managing any given registered object in the system as needed. This is a well known pain point of `SharedPtr<>` usage that the controller effectively handles.
+`HydroObject` is the base used by the main registered objects.
 
-### DLinkObject & Attachment Points
+It provides:
 
-To facilitate the use of dynamic/delayed linking of objects during system load, the system uses a special dynamic link object as a wrapper to the `SharedPtr<>` object. This `DLinkObject<>` class essentially just manages an Identity at first, but after load is completed and gets notified to resolve its linkage it establishes the proper `SharedPtr<>` reference and performs any subsequent attach/detach operations used in object attachment. This attach/detach scenario is what makes up the bulk of the attachment system, and gives it the ability to delay resolve linkages.
+* Identity access
+* Shared-pointer lookup
+* Periodic `update()`
+* Low-memory handling
+* Linkage tracking
+* Revision tracking
+* Save-data allocation
 
-Attachment points in this system use the `Attachment` class and can be treated as pseudo-SharedPtr objects in their usage, which attach and detach to their linked objects as necessary. Attachments also come with data relevant to their type, so e.g. a `SensorAttachment` instance has a copy of the sensor's latest measurement, in the units needed for that attachment to function, while an `ActuatorAttachment` instance has its own `Activation` object, which is used in signaling actuator enablement and storing activation setup data.
+`HydroSubObject` is used for smaller embedded control objects such as triggers and balancers. A sub-object has a parent and forwards modification state through that parent rather than being registered as a completely independent top-level system object.
 
-## System Data & Customization
+## Attachments and Linkages
 
-The kinds of system data that is available/can be customized include:
+Most relationships in Hydruino are represented with attachment classes instead of permanent raw pointers.
 
-- Operational modes (recycling vs DTW, Imperial vs Metric, etc.)
-- System name
-- Time zone offset
-- Sensor data polling interval
-- Autosave interval & fallbacks
-- Networking info (wifi password stored encrypted, but not secure)
-- System location (for sunrise/sunset calculations)
+Examples include:
 
-## Custom User Calibration Data
+* A sensor attached to a reservoir
+* A crop attached to its feed reservoir
+* A pump attached to source and destination reservoirs
+* An actuator attached to a power rail
+* A trigger attached to a sensor
+* A balancer attached to a sensor and one or more actuators
 
-TODO
+This allows objects to be resolved by identity and reconnected after configuration loading.
+
+Linkages also let an object know which other objects are depending on it. That becomes useful during object removal, configuration changes, and memory management.
+
+## Revision Tracking
+
+Each `HydroObject` carries a revision value and a modified flag.
+
+Changing persistent configuration calls `bumpRevisionIfNeeded()`. Saving clears the modified state.
+
+This gives autosave and configuration code a way to distinguish unchanged objects from objects whose persistent state has been edited.
+
+## System and Object Data
+
+Hydruino has a parallel set of `HydroData` structures used for serialization.
+
+Examples include:
+
+* `HydroSystemData`
+* `HydroActuatorData`
+* `HydroSensorData`
+* `HydroCropData`
+* `HydroReservoirData`
+* `HydroRailData`
+* `HydroCalibrationData`
+
+The runtime object performs the work. The data object is the portable representation used to save and reconstruct it.
+
+## JSON and Binary Storage
+
+Configuration can be serialized as JSON or binary.
+
+JSON is easier to inspect and edit by hand. Binary is smaller and faster to process on constrained hardware.
+
+Supported backing stores depend on the hardware and enabled features. Common choices include EEPROM and SD card. WiFi-backed storage is optional and does not change the controller's ability to operate offline.
+
+The system data also carries primary and fallback autosave modes plus an autosave interval.
+
+## Data Migration
+
+The 0.7.0.0 code contains migration hooks for data whose binary layout or meaning changed between versions.
+
+One example is timed crop watering. Older configurations used an on/off timing pair. Current timed crops have explicit daily, weekly, or elapsed-interval cadence fields while retaining the old off-time field for compatibility.
+
+The migration layer is there so a newer library can interpret older saved data rather than blindly treating old bytes as a new structure.
+
+When moving between significant versions, keeping a backup of the original configuration is still recommended.
+
+## Calibration
+
+`HydroCalibrationData` stores a simple linear transform:
+
+`y = A*x + B`
+
+This is intentionally general. It can be used to convert a normalized analog reading into engineering units or map a normalized actuator output into a calibrated physical value.
+
+Helper methods support:
+
+* Two measured/calibrated points
+* Two voltages plus an analog reference voltage
+* A known minimum and maximum range
+* A known scale
+* Typical servo-style ranges
+
+Sensors and actuators can each carry user calibration data.
+
+Calibration belongs close to the physical device. Scheduler and balancer logic should work with calibrated engineering values rather than compensating for a badly scaled probe later in the control path.
+
+## System Data
+
+`HydroSystemData` includes the settings that affect the whole controller, such as:
+
+* System mode
+* Measurement mode
+* Display and control-input mode
+* System name
+* Time-zone offset
+* Polling interval
+* Autosave configuration
+* Location
+* Optional network credentials
+* Scheduler settings
+* Logger settings
+* Publisher settings
+
+The saved WiFi password data is obfuscated for storage convenience. It should not be treated as strong credential encryption.
+
+## Practical Rule
+
+If a value changes how a physical or logical object behaves after a reboot, it probably belongs in that object's serialized data.
+
+If it is only a temporary result of the current control loop, it usually belongs in runtime state instead.
