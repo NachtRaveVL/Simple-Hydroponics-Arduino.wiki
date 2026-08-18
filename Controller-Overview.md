@@ -89,3 +89,27 @@ cmake -S tests -B build-host
 cmake --build build-host
 ctest --test-dir build-host --output-on-failure
 python3 tests/validate_source.py
+```
+
+These tests are especially useful for scheduler, balancer, source-data, serialization, and other logic that does not require real MCU peripherals.
+
+Hardware validation is still required for electrical behavior, device timing, sensor libraries, pumps, relays, and other physical I/O.
+
+## Source Map
+
+The most useful source files when learning the controller are:
+
+* `src/Hydruino.h` and `src/Hydruino.cpp` - main controller
+* `src/HydroObject.*` - object model
+* `src/HydroSensors.*` - sensors
+* `src/HydroActuators.*` - actuators and pumps
+* `src/HydroReservoirs.*` - reservoirs and feeding channels
+* `src/HydroCrops.*` - crop objects
+* `src/HydroCropsLibrary.*` - crop database loading
+* `src/HydroBalancers.*` - closed-loop environmental control
+* `src/HydroScheduler.*` - feeding and lighting process coordination
+* `src/HydroMeasurements.*` - measurement representation
+* `src/HydroTriggers.*` - threshold and range state detection
+* `src/HydroRails.*` - power-capacity controls
+
+The `examples` directory is the best place to see those pieces assembled into complete systems.
