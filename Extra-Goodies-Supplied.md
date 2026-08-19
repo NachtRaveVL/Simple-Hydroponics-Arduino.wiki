@@ -16,7 +16,7 @@ This is useful when learning the basic relationship between a feed reservoir, se
 
 ### `examples/VerticalNFT`
 
-The primary example for a more complete hydroponic system.
+The primary example for a more complete grow system.
 
 It is a good place to see how setup defines, object creation, storage, and controller features are assembled in one project.
 
