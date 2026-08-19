@@ -1,6 +1,6 @@
 # Hydruino Wiki
 
-Hydruino is a configurable automation controller for hydroponic grow systems built around Arduino-compatible microcontrollers. The current version is **Simple-Hydroponics-Arduino v0.7.0.0**.
+Hydruino is a configurable automation controller for cultivation and grow systems built around Arduino-compatible microcontrollers. The same object model can be used for hydroponics, soil and substrate growing, greenhouse control, irrigation, and mixed grow setups. The current version is **Simple-Hydroponics-Arduino v0.7.0.0**.
 
 The project is designed so the controller can run completely offline. An RTC plus a known location is enough for normal time-based operation. GPS can provide location and time when fitted. WiFi, Ethernet, MQTT, remote UI access, and other network features are optional additions rather than requirements.
 
@@ -13,20 +13,6 @@ At the same time:
 **Crop data → Crops → Feed Reservoir → Scheduler → Feeding and Lighting**
 
 Power rails sit beside those paths and decide whether an actuator is allowed to start based on the available electrical capacity.
-
-## Where to Start
-
-If this is the first time working with Hydruino, read these pages in order:
-
-1. [[Controller Overview]]
-2. [[Objects & Data]]
-3. [[Sensors]]
-4. [[Actuators]]
-5. [[Reservoirs]]
-6. [[Crops]]
-7. [[Balancers & Scheduling]]
-
-The remaining pages cover the supporting systems in more detail.
 
 ## Main Pages
 
@@ -45,7 +31,7 @@ The remaining pages cover the supporting systems in more detail.
 
 ## A Useful Mental Model
 
-Hydruino does not treat a hydroponic system as one giant state machine. Physical equipment is represented as reusable objects and linked together.
+Hydruino does not treat a grow system as one giant state machine. Physical equipment is represented as reusable objects and linked together.
 
 A pH probe is a sensor. A pH dosing pump is an actuator. A feed reservoir owns the relationship to the pH sensor and its pH balancer. The balancer decides whether the measured pH is outside the target range and requests the appropriate dosing actuator. The scheduler changes the target setpoints as crop requirements change and coordinates when a feeding process is allowed to advance.
 
@@ -55,7 +41,7 @@ That separation is important. Sensors measure. Triggers detect conditions. Balan
 
 Networking is not part of the core control loop. A system can be built without WiFi or Ethernet and still retain scheduling, sensor polling, control, storage, display, and local logging features appropriate to the hardware that is installed.
 
-When networking is enabled, it can add MQTT publishing, remote GUI access, network-backed storage, and other integrations. Loss of a network connection should not be treated as loss of the basic hydroponic controller.
+When networking is enabled, it can add MQTT publishing, remote GUI access, network-backed storage, and other integrations. Loss of a network connection should not be treated as loss of the basic grow controller.
 
 ## A Note on Real Grow Systems
 
