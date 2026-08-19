@@ -1,6 +1,6 @@
 # Controller Overview
 
-Hydruino provides a common controller around the physical parts of a hydroponic grow system. It keeps track of objects, time, storage, sensor polling, automation, scheduling, logging, and optional user interfaces.
+Hydruino provides a common controller around the physical parts of a grow system. It keeps track of objects, time, storage, sensor polling, automation, scheduling, logging, and optional user interfaces.
 
 The architecture is built around small objects with clear jobs rather than one monolithic controller routine.
 
