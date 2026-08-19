@@ -42,7 +42,7 @@ A new raw state must remain stable for the configured period before it is accept
 
 `HydroAnalogSensor` wraps a normal analog input and converts it into a measurement with engineering units.
 
-Typical hydroponic applications include analog interfaces for:
+Typical grow-system applications include analog interfaces for:
 
 * pH
 * EC or conductivity
@@ -96,7 +96,7 @@ Sensors can carry `HydroCalibrationData`.
 
 Calibration should be performed against known references in the actual installation whenever possible.
 
-For hydroponic probes, this is especially important for pH and conductivity. A control loop is only as good as the measurement entering it.
+For nutrient and water probes, this is especially important for pH and conductivity. A control loop is only as good as the measurement entering it.
 
 ## Sensors, Triggers, and Balancers
 
