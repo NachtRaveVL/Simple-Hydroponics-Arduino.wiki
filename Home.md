@@ -1,8 +1,8 @@
 # Hydruino Wiki
 
-Hydruino is a configurable automation controller for cultivation and grow systems built around Arduino-compatible microcontrollers. The same object model can be used for hydroponics, soil and substrate growing, greenhouse control, irrigation, and mixed grow setups. The current version is **Simple-Hydroponics-Arduino v0.7**.
+Hydruino is a configurable automation controller for cultivation and grow systems built around Arduino-compatible microcontrollers. The same object model can be used for hydroponics, soil and substrate growing, greenhouse control, irrigation, and mixed grow setups. The current version is **Simple-Hydroponics-Arduino v0.7.2.0**.
 
-The project is designed so the controller can run completely offline. An RTC plus a known location is enough for normal time-based operation. GPS can provide location and time when fitted. WiFi, Ethernet, MQTT, remote UI access, and other network features are optional additions rather than requirements.
+The project is designed so the controller can run completely offline. An RTC plus a known location is enough for normal time-based operation. GPS can provide location when fitted. WiFi, Ethernet, MQTT, remote UI access, and other network features are optional additions rather than requirements.
 
 Hydruino is easiest to understand as a group of cooperating objects:
 
