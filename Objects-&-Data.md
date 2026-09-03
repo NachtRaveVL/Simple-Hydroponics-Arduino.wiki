@@ -97,7 +97,7 @@ The system data also carries primary and fallback autosave modes plus an autosav
 
 ## Data Migration
 
-The 0.7.0.0 code contains migration hooks for data whose binary layout or meaning changed between versions.
+The 0.7.2.0 code contains migration hooks for data whose binary layout or meaning changed between versions.
 
 One example is timed crop watering. Older configurations used an on/off timing pair. Current timed crops have explicit daily, weekly, or elapsed-interval cadence fields while retaining the old off-time field for compatibility.
 
