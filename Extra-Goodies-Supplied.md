@@ -6,7 +6,7 @@ Several supplied examples and support files are useful for learning the architec
 
 ## Examples
 
-The current `develop` branch includes:
+The repository includes:
 
 ### `examples/SimpleDWC`
 
