@@ -74,14 +74,6 @@ This is used for devices that can accept a variable control level instead of sim
 
 User calibration can map the normalized drive intensity to a physical quantity when needed.
 
-## Variable Pumps
-
-The class slot for a variable or throttled pump exists in the actuator type model, but the concrete `HydroVariablePumpActuator` remains a TODO in the current `develop` source.
-
-Do not design a system around that class as though it is already implemented.
-
-A variable output and a separate flow-control design may still be possible in custom code, but that is different from the library providing a finished variable-pump object.
-
 ## Parent Reservoirs
 
 An actuator may be associated with a reservoir so the reservoir can reject an operation that does not make sense or is unsafe for its current state.
