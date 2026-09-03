@@ -2,7 +2,7 @@
 
 Hydruino includes a built-in crop database so the scheduler can start with reasonable growth-stage and environmental targets.
 
-The current `develop` branch contains **77 built-in crop profiles**.
+The built-in library contains **77 crop profiles**.
 
 The database is intended as a useful starting point, not a substitute for cultivar-specific grow data or measurements from the real installation.
 
